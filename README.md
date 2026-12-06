@@ -14,7 +14,7 @@
 
 <p>
   <a href="https://github.com/Matinmmp/LMS-Client-Front">🎓 مخزن کلاینت کاربری (Front-End)</a>
-   • 
+   • 
   <a href="https://github.com/Matinmmp/LMS-Admin-Front">📊 مخزن پنل مدیریت (Admin)</a>
 </p>
 
@@ -38,7 +38,7 @@
 
 </div>
 
-```text
+~~~text
 ┌────────────────────┐         REST API         ┌────────────────────┐
 │  LMS-Client-Front  │ ◄──────────────────────► │                    │
 │  (Next.js :3000)   │                          │  LMS-Client-Server │      ┌───────────┐
@@ -47,3 +47,86 @@
 │  LMS-Admin-Front   │ ◄──────────────────────► │                    │      └───────────┘
 │  (React Dashboard) │                          └────────────────────┘
 └────────────────────┘
+~~~
+
+<div dir="rtl">
+
+---
+
+## ✨ قابلیت‌های کلیدی
+
+- **احراز هویت و امنیت چندلایه:** مدیریت نشست‌ها با `express-session` و `connect-mongo`، صدور و اعتبارسنجی توکن با `JWT` و رمزنگاری رمز عبور با `bcryptjs`.
+- **اتصال به درگاه پرداخت آنلاین:** پیاده‌سازی فرایند خرید و تسویه حساب دوره‌ها با `zarinpal-checkout`.
+- **جستجوی هوشمند سمت سرور:** پشتیبانی از جستجوی سریع و خطاپذیر با `fuse.js`.
+- **توسعه ساختاریافته با TypeScript:** تعریف تایپ‌های دقیق برای مدل‌ها، درخواست‌ها و پاسخ‌های API.
+- **دیتابیس آماده راه‌اندازی:** شامل پوشه `my-app` برای بازیابی مستقیم داده‌ها با `mongorestore`.
+
+---
+
+## 🛠 تکنولوژی‌ها و کتابخانه‌ها
+
+| دسته‌بندی | کتابخانه‌ها و کاربرد |
+| :--- | :--- |
+| **دیتابیس و احراز هویت** | `mongoose` (مدل‌سازی MongoDB) · `express-session` & `connect-mongo` (مدیریت سشن) · `jsonwebtoken` (JWT) · `bcryptjs` (هش رمز عبور) |
+| **هسته سرور و ارتباطات** | `express` · `cors` · `cookie-parser` · `dotenv` · `axios` |
+| **پرداخت و پردازش** | `zarinpal-checkout` (درگاه پرداخت) · `fuse.js` (جستجوی هوشمند) · `lodash` · `moment` |
+| **ابزارهای توسعه** | `typescript` · `ts-node` · `ts-node-dev` · `@types/*` |
+
+---
+
+## ⚙️ پیش‌نیازها
+
+- **Node.js** (نسخه 18 یا بالاتر)
+- **MongoDB** (نصب محلی یا از طریق Docker)
+- **MongoDB Database Tools** (برای اجرای دستور `mongorestore`)
+- **Git**
+
+---
+
+## 🚀 مراحل راه‌اندازی و اجرا
+
+### ۱. کلون کردن مخزن و نصب وابستگی‌ها
+
+</div>
+
+~~~bash
+git clone https://github.com/Matinmmp/LMS-Client-Server.git
+cd LMS-Client-Server
+npm install
+~~~
+
+<div dir="rtl">
+
+### ۲. بازیابی دیتابیس MongoDB
+
+ابتدا مطمئن شوید سرویس MongoDB روی سیستم شما فعال است، سپس داده‌های نمونه موجود در پوشه `my-app` را وارد دیتابیس کنید:
+
+</div>
+
+~~~bash
+mongorestore --db my-app ./my-app
+~~~
+
+<div dir="rtl">
+
+### ۳. اجرای سرور در حالت توسعه
+
+</div>
+
+~~~bash
+npm run dev
+~~~
+
+<div dir="rtl">
+
+---
+
+## 🧭 اکوسیستم کامل پروژه LMS
+
+| بخش | مخزن | تکنولوژی اصلی |
+| :--- | :--- | :--- |
+| **کلاینت کاربری** | [LMS-Client-Front](https://github.com/Matinmmp/LMS-Client-Front) | Next.js · TypeScript · React Query · Tailwind CSS |
+| **سرویس بک‌اند (مخزن فعلی)** | [LMS-Client-Server](https://github.com/Matinmmp/LMS-Client-Server) | Node.js · Express · TypeScript · MongoDB |
+| **پنل مدیریت (Admin)** | [LMS-Admin-Front](https://github.com/Matinmmp/LMS-Admin-Front) | React · Redux Toolkit · Tailwind CSS · DaisyUI |
+
+</div>
