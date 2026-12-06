@@ -1,69 +1,49 @@
+<div align="center">
 
-این مخزن شامل بک‌اند پروژه LMS به همراه یک فولدر با نام my-app است که در آن فایل‌های مربوط به دیتابیس MongoDB قرار دارند.
+# ⚙️ پلتفرم آموزش آنلاین (LMS — سرویس بک‌اند و REST API)
 
-⚠️ این پروژه مرتبط با بخش فرانت‌اند به نام LMS-Client-Front است که در همین ریپوزیتوری قرار دارد. لطفاً اطمینان حاصل کنید که آن نیز اجرا شده و روی پورت 3000 در حال اجرا باشد.
+**هسته سمت سرور سامانه مدیریت یادگیری، توسعه‌یافته با Node.js، Express، TypeScript و MongoDB**
 
-⚙️ پیش‌نیازها
-برای اجرای این پروژه نیاز به موارد زیر دارید:
+<p>
+  <img src="https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white" alt="JWT" />
+</p>
 
-Node.js (نسخه 18 یا بالاتر)
+<p>
+  <a href="https://github.com/Matinmmp/LMS-Client-Front">🎓 مخزن کلاینت کاربری (Front-End)</a>
+   • 
+  <a href="https://github.com/Matinmmp/LMS-Admin-Front">📊 مخزن پنل مدیریت (Admin)</a>
+</p>
 
-MongoDB (نصب‌شده روی سیستم یا در حالت Docker)
+</div>
 
-Git
+---
 
-ابزار MongoDB Database Tools (برای mongorestore)
+<div dir="rtl">
 
-🛠 مراحل راه‌اندازی
-1. کلون کردن پروژه
+## 📌 معرفی پروژه
 
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
-2. نصب پکیج‌ها
+**LMS-Client-Server** سرویس سمت سرور (RESTful API) برای سامانه آموزش آنلاین و فروش دوره است که ارتباط بین دیتابیس **MongoDB**، بخش کاربری ([LMS-Client-Front](https://github.com/Matinmmp/LMS-Client-Front)) و پنل مدیریت ([LMS-Admin-Front](https://github.com/Matinmmp/LMS-Admin-Front)) را مدیریت می‌کند.
 
-npm install
+این مخزن همچنین شامل پوشه `my-app` حاوی فایل‌های پشتیبان (Dump) دیتابیس است تا بتوانید پروژه را در کمترین زمان با داده‌های نمونه اجرا و تست کنید.
 
+> **⚠️ نکته اتصال:** برای عملکرد صحیح تنظیمات CORS و ارتباط کامل با رابط کاربری، اطمینان حاصل کنید مخزن `LMS-Client-Front` به صورت هم‌زمان روی پورت `3000` در حال اجرا باشد.
 
-🧩 بازیابی دیتابیس MongoDB
-برای راه‌اندازی دیتابیس با داده‌های موجود در پوشه my-app، ابتدا مطمئن شوید که MongoDB در حال اجراست، سپس از دستور زیر استفاده کنید:
+---
 
-mongorestore --db my-app ./my-app
-این دستور اطلاعات موجود در فولدر my-app را به دیتابیس my-app روی localhost وارد می‌کند.
+## 🏗 معماری ارتباطی
 
-🚀 اجرای پروژه
-برای اجرای پروژه در حالت توسعه:
-npm run dev
-📦 کتابخانه‌های مهم استفاده‌شده
-در این پروژه از کتابخانه‌های زیر استفاده شده است:
+</div>
 
-📁 ارتباط با پایگاه‌داده و احراز هویت
-mongoose — اتصال به MongoDB
-
-express-session + connect-mongo — مدیریت سشن
-
-bcryptjs — هش کردن رمز عبور
-
-jsonwebtoken — توکن‌های JWT
-
-🌐 ارتباط با کلاینت و سرور
-express — فریم‌ورک اصلی سرور
-
-cors, cookie-parser, dotenv — تنظیمات اتصال
-
-axios — ارسال درخواست HTTP
-
-🧠 سایر کتابخانه‌ها
-fuse.js — جستجوی هوشمند
-
-lodash — توابع کمکی
-
-moment — مدیریت تاریخ
-
-zarinpal-checkout — پرداخت آنلاین
-
-🛠 ابزارهای توسعه
-typescript, ts-node, ts-node-dev — پشتیبانی از تایپ‌اسکریپت
-
-@types/... — تایپ‌های مربوط به کتابخانه‌ها
-
-
+```text
+┌────────────────────┐         REST API         ┌────────────────────┐
+│  LMS-Client-Front  │ ◄──────────────────────► │                    │
+│  (Next.js :3000)   │                          │  LMS-Client-Server │      ┌───────────┐
+└────────────────────┘                          │  (Express + TS)    │ ◄──► │  MongoDB  │
+┌────────────────────┐         REST API         │                    │      │  (my-app) │
+│  LMS-Admin-Front   │ ◄──────────────────────► │                    │      └───────────┘
+│  (React Dashboard) │                          └────────────────────┘
+└────────────────────┘
